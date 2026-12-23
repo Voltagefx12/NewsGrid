@@ -1,4 +1,5 @@
 import React, { useState, useEffect, Suspense } from 'react';
+import BreakingNewsArticle from './components/BreakingNewsArticle';
 import { Routes, Route } from 'react-router-dom';
 import FallbackSpinner from './components/FallbackSpinner';
 import NavBar from './components/NavBar';
@@ -35,6 +36,10 @@ function MainApp() {
                   />
                 );
               })}
+              <Route
+  path="/story/park-hyung-sik-agency-dispute"
+  element={<BreakingNewsArticle />}
+/>
           </Routes>
         </Suspense>
       </main>

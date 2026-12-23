@@ -7,12 +7,12 @@
   width: 100%;
 }
 
-/* ---- Layout shell -------------------------------------------------------- */
-/* min-height (not fixed height) so long bento pages scroll naturally. */
+/* APPLICATION LAYOUT */
+
 .MainApp {
   width: 100%;
-  padding-top: 9vh;
   min-height: 100vh;
+  padding-top: 0;
 }
 
 .main {
@@ -27,7 +27,8 @@
   flex-grow: 1;
 }
 
-/* Generic page content wrapper: a centred, max-width column, top-aligned. */
+/* PAGE CONTENT */
+
 .section-content-container {
   display: flex;
   flex-direction: column;
@@ -38,7 +39,8 @@
   padding: var(--space-4) var(--space-5) var(--space-8);
 }
 
-/* ---- Bento + tile primitives -------------------------------------------- */
+/* BENTO GRID */
+
 .bento {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -47,8 +49,6 @@
   width: 100%;
 }
 
-/* Grid children fill their column span (some engines don't apply the default
-   justify-self: stretch reliably for content-heavy items). */
 .bento > * {
   width: 100%;
   min-width: 0;
@@ -66,8 +66,10 @@
 }
 
 .tile--interactive {
-  transition: transform var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
 }
 
 .tile--interactive:hover {
@@ -82,7 +84,8 @@
   color: #fff;
 }
 
-/* Shared pill buttons + tile label (used across hero, projects, etc.) */
+/* BUTTONS */
+
 .btn-pill {
   display: inline-block;
   border-radius: 999px;
@@ -90,8 +93,10 @@
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: transform var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
 }
 
 .btn-accent {
@@ -127,37 +132,32 @@
   color: var(--text-muted);
 }
 
-/* NB: named span-* (not col-*) to avoid colliding with Bootstrap's .col-N grid
-   classes, which set a width % and would shrink the tiles. */
+/* GRID SPANS */
+
 .span-2 { grid-column: span 2; }
 .span-3 { grid-column: span 3; }
 .span-4 { grid-column: span 4; }
 .span-6 { grid-column: span 6; }
 .rspan-2 { grid-row: span 2; }
 
-@media (max-width: 900px) {
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .span-2, .span-3, .span-4, .span-6 { grid-column: span 2; }
-  .rspan-2 { grid-row: span 1; }
-}
+/* NAVBAR */
 
-@media (max-width: 560px) {
-  .bento { grid-template-columns: 1fr; }
-  .span-2, .span-3, .span-4, .span-6 { grid-column: span 1; }
-}
-
-/* ---- Navbar -------------------------------------------------------------- */
 .navbar-custom {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100%;
+  margin: 0;
   font-size: large;
   background-color: var(--navbar-bg) !important;
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid var(--border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .navbar__link {
-  margin-left: 0.6em;
-  margin-right: 0.6em;
+  margin: 0 0.6em;
   font-size: 0.95em;
   font-weight: 500;
   cursor: pointer;
@@ -168,23 +168,27 @@
 }
 
 .navbar__link::after {
-  transition: all ease-in-out 0.2s;
-  background: var(--gradient);
   content: "";
   display: block;
-  margin-top: 2px;
-  height: 2px;
   width: 0;
+  height: 2px;
+  margin-top: 2px;
+  background: var(--gradient);
+  transition: width .2s ease-in-out;
 }
 
-.navbar__link:hover::after { width: 45%; }
-.navbar__link.active::after { width: 100%; }
-.navbar__link.active:hover::after { width: 100%; }
+.navbar__link:hover::after {
+  width: 45%;
+}
 
-@media only screen and (min-width: 768px) and (max-width: 992px) {
+.navbar__link.active::after,
+.navbar__link.active:hover::after {
+  width: 100%;
+}
+
+@media (min-width: 768px) and (max-width: 992px) {
   .navbar__link {
-    margin-left: 0.4em;
-    margin-right: 0.4em;
+    margin: 0 0.4em;
     font-size: 0.9em;
   }
 }
@@ -199,15 +203,16 @@
   }
 }
 
-/* ---- Section heading ----------------------------------------------------- */
+/* SECTION HEADINGS */
+
 .header {
+  position: relative;
+  margin: var(--space-7) 0 var(--space-6);
+  padding-bottom: var(--space-3);
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 5vw, 3rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  margin: var(--space-7) 0 var(--space-6);
-  position: relative;
-  padding-bottom: var(--space-3);
   text-align: center;
 }
 
@@ -216,34 +221,71 @@
   position: absolute;
   left: 50%;
   bottom: 0;
-  transform: translateX(-50%);
   width: 52px;
   height: 3px;
+  transform: translateX(-50%);
   border-radius: 2px;
   background: var(--gradient);
 }
 
-/* ---- Typewriter ---------------------------------------------------------- */
+/* TYPEWRITER */
+
 .Typewriter {
   display: inline-block;
 }
 
-.Typewriter__wrapper {
+.Typewriter__wrapper,
+.Typewriter__cursor {
   font-family: var(--font-mono);
   font-size: clamp(1rem, 3vw, 1.45rem);
   font-weight: 500;
+}
+
+.Typewriter__wrapper {
   color: var(--text);
 }
 
 .Typewriter__cursor {
-  font-size: clamp(1rem, 3vw, 1.45rem);
-  font-weight: 500;
   color: var(--accent);
 }
+
+/* SOCIAL LINKS */
 
 .social {
   position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+/* RESPONSIVE GRID */
+
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .span-2,
+  .span-3,
+  .span-4,
+  .span-6 {
+    grid-column: span 2;
+  }
+
+  .rspan-2 {
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .span-2,
+  .span-3,
+  .span-4,
+  .span-6 {
+    grid-column: span 1;
+  }
 }

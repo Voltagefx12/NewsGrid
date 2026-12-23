@@ -1,15 +1,17 @@
+
 {
-  "short_name": "Mayank Agarwal",
-  "name": "Mayank Agarwal - Portfolio",
+  "short_name": "NEWSGRID",
+  "name": "NEWSGRID | Korean Entertainment News",
   "icons": [
     {
-      "src": "images/logo.png",
+      "src": "images/newsgrid-favicon.png",
       "type": "image/png",
-      "sizes": "425x225"
+      "sizes": "512x512",
+      "purpose": "any"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#101010",
+  "background_color": "#101010"
 }
