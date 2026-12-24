@@ -27,7 +27,6 @@ function BreakingNewsArticle() {
       }
     };
 
-    // Allow the page to render before locating the section.
     const frame = requestAnimationFrame(scrollToTarget);
 
     return () => cancelAnimationFrame(frame);
@@ -155,7 +154,7 @@ function BreakingNewsArticle() {
               </span>
             </blockquote>
 
-            <figure className="ng-inline-image">
+            <figure className="ng-inline-image ng-park-legal-image">
               <img
                 src="/images/news/park-hyung-sik-legal.jpg"
                 alt="Park Hyung-sik photograph"

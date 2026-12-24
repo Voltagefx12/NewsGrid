@@ -642,3 +642,528 @@
   outline: 2px solid #55a8ff;
   outline-offset: 4px;
 }
+
+/* =========================================
+   NEWSGRID — LIVE CATEGORY ARTICLE PAGES
+========================================= */
+
+.ng-live-article {
+  --article-accent: #69a9f5;
+  --article-panel: #191b24;
+}
+
+.ng-live-health {
+  --article-accent: #65c7a5;
+}
+
+.ng-live-entertainment {
+  --article-accent: #ed6672;
+}
+
+.ng-live-article .ng-article-brand span,
+.ng-live-article .ng-article-return:hover {
+  color: var(--article-accent);
+}
+
+.ng-live-article .ng-article-topbar {
+  border-bottom-color: rgba(255,255,255,.12);
+}
+
+.ng-live-article .ng-live-article-hero {
+  width: min(1350px, 92%);
+  margin: 35px auto 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 15px;
+  background: #191b24;
+}
+
+.ng-live-article-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: clamp(260px, 42vw, 540px);
+  overflow: hidden;
+  background: #20232d;
+}
+
+.ng-live-article-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.ng-live-article-heading {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 38px 35px 40px;
+  text-align: center;
+}
+
+.ng-live-article .ng-hero-category {
+  color: var(--article-accent);
+}
+
+.ng-live-article-heading h1 {
+  margin: 12px 0 18px;
+  color: #fff;
+  font-size: clamp(30px, 4.5vw, 56px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.ng-live-article-heading > p {
+  max-width: 850px;
+  margin: 0 auto;
+  color: #b4b6c0;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.ng-live-article .ng-hero-meta {
+  margin-top: 24px;
+  justify-content: center;
+  color: #999;
+}
+
+.ng-live-article .ng-article-kicker,
+.ng-live-article .ng-section-number {
+  color: var(--article-accent);
+}
+
+.ng-live-article .ng-article-body blockquote {
+  border-left-color: var(--article-accent);
+}
+
+.ng-live-article .ng-quote-mark {
+  color: var(--article-accent);
+}
+
+.ng-live-article .ng-sidebar-block {
+  border-top-color: var(--article-accent);
+}
+
+.ng-live-article .ng-sidebar-feature > span {
+  color: var(--article-accent);
+}
+
+.ng-live-article .ng-sidebar-block a:hover,
+.ng-live-article .ng-sidebar-feature a:hover {
+  color: var(--article-accent);
+}
+
+.ng-live-article .ng-article-return:hover {
+  color: var(--article-accent);
+}
+
+/* LIVE ARTICLE SOURCE */
+
+.ng-live-source-panel {
+  margin-top: 50px;
+  padding: 27px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-top: 3px solid var(--article-accent);
+  border-radius: 9px;
+  background: #191b24;
+}
+
+.ng-live-source-panel > span {
+  color: var(--article-accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.ng-live-source-panel h3 {
+  margin: 13px 0;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.ng-live-source-panel p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ng-live-source-panel a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--article-accent);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.ng-live-source-panel a:hover {
+  color: #fff;
+}
+
+/* ARTICLE IMAGE FALLBACK */
+
+.ng-live-article-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  color: #82baff;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(105,169,245,.2), transparent 65%),
+    #17202d;
+}
+
+.ng-live-article-placeholder span {
+  font-size: clamp(38px, 7vw, 75px);
+  font-weight: 900;
+  letter-spacing: -4px;
+}
+
+.ng-live-article-placeholder small {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.ng-live-health .ng-live-article-placeholder {
+  color: #65c7a5;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(101,199,165,.2), transparent 65%),
+    #172521;
+}
+
+.ng-live-entertainment .ng-live-article-placeholder {
+  color: #ed6672;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(237,38,52,.2), transparent 65%),
+    #26191f;
+}
+
+/* LOADING AND ERROR STATES */
+
+.ng-live-article-message {
+  width: min(850px, 90%);
+  min-height: 65vh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.ng-live-article-message > span {
+  color: var(--article-accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.ng-live-article-message h1 {
+  margin: 15px 0;
+  color: #fff;
+  font-size: clamp(27px, 5vw, 45px);
+}
+
+.ng-live-article-message p {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.ng-live-article-message a {
+  margin-top: 20px;
+  color: var(--article-accent);
+  font-size: 11px;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .ng-live-article .ng-live-article-hero {
+    width: 92%;
+    margin-top: 20px;
+  }
+
+  .ng-live-article-image {
+    height: 270px;
+  }
+
+  .ng-live-article-heading {
+    padding: 25px 18px 28px;
+  }
+
+  .ng-live-article-heading h1 {
+    font-size: clamp(27px, 7.5vw, 38px);
+    letter-spacing: -1px;
+  }
+
+  .ng-live-article-heading > p {
+    font-size: 14px;
+  }
+
+  .ng-live-article .ng-hero-meta {
+    gap: 10px;
+    font-size: 8px;
+  }
+
+  .ng-live-source-panel {
+    padding: 20px;
+  }
+}
+
+/* =========================================
+   NEWSGRID — LIVE CATEGORY ARTICLE HERO
+========================================= */
+
+.ng-live-article {
+  --live-accent: #ed2634;
+}
+
+.ng-live-technology {
+  --live-accent: #69a9f5;
+}
+
+.ng-live-health {
+  --live-accent: #65c7a5;
+}
+
+.ng-live-entertainment {
+  --live-accent: #ed6672;
+}
+
+.ng-live-hero {
+  position: relative;
+  min-height: 680px;
+  max-height: 850px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  background: #151923;
+}
+
+.ng-live-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ng-live-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.82), rgba(0,0,0,.2)),
+    linear-gradient(0deg, rgba(0,0,0,.96), transparent 85%);
+}
+
+.ng-live-hero-content {
+  width: min(1150px, 90%);
+  margin: 0 auto;
+  padding: 100px 0 65px;
+  text-align: left;
+}
+
+.ng-live-category-label {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  color: #fff;
+  background: var(--live-accent);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.ng-live-hero-content h1 {
+  max-width: 1000px;
+  margin: 0 0 22px;
+  color: #fff;
+  font-size: clamp(36px, 5.3vw, 70px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.ng-live-hero-content > p {
+  max-width: 850px;
+  color: #e1e1e1;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.ng-live-hero .ng-hero-meta {
+  justify-content: flex-start;
+  margin-top: 25px;
+}
+
+/* ARTICLE IMAGE */
+
+.ng-live-main-image {
+  margin: 35px 0;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  background: #191d28;
+}
+
+.ng-live-main-image > img,
+.ng-live-main-image .ng-live-article-placeholder {
+  display: block;
+  width: 100%;
+  max-height: 550px;
+  min-height: 220px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 8px;
+}
+
+.ng-live-main-image figcaption {
+  padding: 12px 5px 3px;
+  color: #9298a5;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* CATEGORY-SPECIFIC ARTICLE DETAILS */
+
+.ng-live-article .ng-article-kicker,
+.ng-live-article .ng-section-number {
+  color: var(--live-accent);
+}
+
+.ng-live-article .ng-article-body blockquote {
+  border-left-color: var(--live-accent);
+}
+
+.ng-live-article .ng-quote-mark {
+  color: var(--live-accent);
+}
+
+.ng-live-article .ng-sidebar-block {
+  border-top-color: var(--live-accent);
+}
+
+.ng-live-article .ng-sidebar-feature > span {
+  color: var(--live-accent);
+}
+
+.ng-live-article .ng-sidebar-feature a:hover,
+.ng-live-article .ng-article-return:hover {
+  color: var(--live-accent);
+}
+
+.ng-live-source-note {
+  margin-top: 45px;
+  padding: 22px;
+  border-left: 3px solid var(--live-accent);
+  background: #191d28;
+}
+
+.ng-live-source-note > span {
+  color: var(--live-accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.ng-live-source-note p {
+  margin: 12px 0 0;
+  color: #aeb0ba;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* WALLPAPER FALLBACK */
+
+.ng-live-hero:has(.ng-live-wallpaper[src=""]) {
+  background:
+    radial-gradient(circle at 70% 30%, rgba(105,169,245,.2), transparent 50%),
+    #151923;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .ng-live-hero {
+    min-height: 650px;
+    max-height: 780px;
+  }
+
+  .ng-live-wallpaper {
+    object-position: center;
+  }
+
+  .ng-live-hero-shade {
+    background:
+      linear-gradient(0deg, #090b13 0%, rgba(0,0,0,.65) 48%, rgba(0,0,0,.12) 100%);
+  }
+
+  .ng-live-hero-content {
+    width: 90%;
+    padding: 70px 0 38px;
+    text-align: left;
+  }
+
+  .ng-live-hero-content h1 {
+    font-size: clamp(30px, 8vw, 43px);
+    letter-spacing: -1.2px;
+  }
+
+  .ng-live-hero-content > p {
+    font-size: 14px;
+  }
+
+  .ng-live-main-image {
+    margin: 25px 0;
+    padding: 8px;
+  }
+
+  .ng-live-main-image > img,
+  .ng-live-main-image .ng-live-article-placeholder {
+    min-height: 170px;
+    max-height: 350px;
+  }
+}
+
+.ng-live-full-article {
+  width: 100%;
+}
+
+.ng-live-full-article > p {
+  margin: 0 0 24px;
+  line-height: 1.9;
+  font-size: 1rem;
+}
+
+.ng-live-full-article .ng-live-main-image {
+  margin: 30px 0;
+}
+
+/* PARK HYUNG-SIK ARTICLE PHOTO — PRESERVE FULL IMAGE */
+.ng-park-legal-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+}

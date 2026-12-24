@@ -1,0 +1,41 @@
+.ng-education-page {
+  --tech-accent: #8e91ef;
+}
+
+.ng-education-page .ng-tech-preview-label {
+  border-color: rgba(142, 145, 239, 0.4);
+  color: #8e91ef;
+}
+
+.ng-education-page .ng-tech-section-number {
+  border-color: rgba(142, 145, 239, 0.45);
+  color: #8e91ef;
+}
+
+.ng-education-page .ng-tech-quote {
+  border-left-color: #8e91ef;
+}
+
+.ng-education-page .ng-tech-quote-mark,
+.ng-education-page .ng-tech-quote cite,
+.ng-education-page .ng-tech-read-link {
+  color: #8e91ef;
+}
+
+.ng-education-page .ng-tech-wallpaper-note {
+  color: #8e91ef;
+}
+
+.ng-education-page .ng-tech-footer-brand span {
+  color: #8e91ef;
+}
+
+.ng-education-page .ng-tech-image {
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(142, 145, 239, 0.2),
+      transparent 40%
+    ),
+    linear-gradient(135deg, #292744, #12111e);
+}

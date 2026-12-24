@@ -1,0 +1,41 @@
+.ng-entertainment-page {
+  --tech-accent: #ed6672;
+}
+
+.ng-entertainment-page .ng-tech-preview-label {
+  border-color: rgba(237, 102, 114, 0.4);
+  color: #ed6672;
+}
+
+.ng-entertainment-page .ng-tech-section-number {
+  border-color: rgba(237, 102, 114, 0.45);
+  color: #ed6672;
+}
+
+.ng-entertainment-page .ng-tech-quote {
+  border-left-color: #ed6672;
+}
+
+.ng-entertainment-page .ng-tech-quote-mark,
+.ng-entertainment-page .ng-tech-quote cite,
+.ng-entertainment-page .ng-tech-read-link {
+  color: #ed6672;
+}
+
+.ng-entertainment-page .ng-tech-wallpaper-note {
+  color: #ed6672;
+}
+
+.ng-entertainment-page .ng-tech-footer-brand span {
+  color: #ed6672;
+}
+
+.ng-entertainment-page .ng-tech-image {
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(237, 102, 114, 0.2),
+      transparent 40%
+    ),
+    linear-gradient(135deg, #38202a, #171015);
+}

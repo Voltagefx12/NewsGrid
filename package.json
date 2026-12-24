@@ -1,3 +1,4 @@
+
 {
   "name": "portfolio-app",
   "version": "0.1.0",
@@ -34,7 +35,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "news": "node --env-file=.env server/news-server.js"
   },
   "devDependencies": {
     "@emotion/react": "^11.13.3",
