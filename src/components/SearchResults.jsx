@@ -90,7 +90,7 @@ function SearchCard({ article, presentation = false }) {
         <div className="ng-search-meta">
           <span className="ng-search-category">
             {presentation
-              ? 'ACADEMIC PRESENTATION'
+              ? 'LATEST STORIES'
               : article.category}
           </span>
 
