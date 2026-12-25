@@ -443,12 +443,12 @@ function PresentationLabel() {
     <div className="ng-presentation-label">
       <div className="ng-presentation-track">
         <span>
-          ACADEMIC PRESENTATION · FICTIONAL SCENARIO
+          LATEST · STORIES
           <span className="ng-presentation-time">{dateTime} KST</span>
         </span>
 
         <span aria-hidden="true">
-          ACADEMIC PRESENTATION · FICTIONAL SCENARIO
+          LATEST · STORIES
           <span className="ng-presentation-time">{dateTime} KST</span>
         </span>
       </div>
