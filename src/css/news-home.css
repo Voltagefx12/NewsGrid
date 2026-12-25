@@ -154,13 +154,57 @@
 }
 
 .ng-presentation-label {
-  padding: 9px 12px;
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
   background: #ed2634;
   color: #fff;
-  text-align: center;
+  white-space: nowrap;
+}
+
+.ng-presentation-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: ngPresentationMove 22s linear infinite;
+}
+
+.ng-presentation-track > span {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 20px;
+  padding-right: 30px;
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 1px;
+}
+
+.ng-presentation-time {
+  display: inline-block;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+@keyframes ngPresentationMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-presentation-track {
+    animation: none;
+  }
 }
 
 .ng-main-feature-link {

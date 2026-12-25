@@ -1,6 +1,7 @@
 import React from 'react';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import ScrollManager from './components/ScrollManager';
 import { BrowserRouter } from 'react-router-dom';
 import { ThemeProvider } from 'styled-components';
 import useDarkMode from './hooks/useDarkMode';
@@ -17,9 +18,10 @@ function App() {
       <ThemeProvider theme={darkMode.value ? darkTheme : lightTheme}>
         <GlobalStyles />
         <div className="App">
-          <BrowserRouter>
-            <MainApp />
-          </BrowserRouter>
+<BrowserRouter>
+  <ScrollManager />
+  <MainApp />
+</BrowserRouter>
         </div>
       </ThemeProvider>
     </AppContext.Provider>

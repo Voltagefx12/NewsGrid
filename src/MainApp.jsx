@@ -1,8 +1,15 @@
 import React, { useEffect, useState, Suspense } from 'react';
-import { useLocation, Navigate, Routes, Route } from 'react-router-dom';
+import {
+  useLocation,
+  Navigate,
+  Routes,
+  Route,
+} from 'react-router-dom';
 
 import BreakingNewsArticle from './components/BreakingNewsArticle';
 import NewsArticlePage from './components/NewsArticlePage';
+import SearchResults from './components/SearchResults';
+
 import TechnologyCategory from './components/TechnologyCategory';
 import HealthCategory from './components/HealthCategory';
 import EntertainmentCategory from './components/EntertainmentCategory';
@@ -12,6 +19,14 @@ import EducationCategory from './components/EducationCategory';
 import FallbackSpinner from './components/FallbackSpinner';
 import NavBar from './components/NavBar';
 import Home from './components/Home';
+import SiteFooter from './components/SiteFooter';
+
+import {
+  PrivacyPolicy,
+  TermsOfUse,
+  CookiePolicy,
+} from './components/SiteLegalPages';
+
 import endpoints from './constants/endpoints';
 
 function LegacyStoryRedirect() {
@@ -50,6 +65,12 @@ function MainApp() {
           <Routes>
             {/* HOMEPAGE */}
             <Route path="/" element={<Home />} />
+
+            {/* NEWSGRID ARCHIVE SEARCH */}
+            <Route
+              path="/search"
+              element={<SearchResults />}
+            />
 
             {/* FIVE CATEGORY EDITORIAL HOMEPAGES */}
             <Route
@@ -95,6 +116,22 @@ function MainApp() {
               element={<NewsArticlePage />}
             />
 
+            {/* LEGAL PAGES */}
+            <Route
+              path="/privacy-policy"
+              element={<PrivacyPolicy />}
+            />
+
+            <Route
+              path="/terms-of-use"
+              element={<TermsOfUse />}
+            />
+
+            <Route
+              path="/cookie-policy"
+              element={<CookiePolicy />}
+            />
+
             {/* EXISTING PORTFOLIO ROUTES */}
             {data &&
               data.sections &&
@@ -116,6 +153,9 @@ function MainApp() {
           </Routes>
         </Suspense>
       </main>
+
+      {/* GLOBAL FOOTER — VISIBLE ON EVERY ROUTE */}
+      <SiteFooter />
     </div>
   );
 }

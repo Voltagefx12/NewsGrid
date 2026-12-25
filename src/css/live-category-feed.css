@@ -1,0 +1,886 @@
+
+.ng-live-category-page {
+  --live-panel: #191b24;
+  --live-panel-dark: #141820;
+  --live-border: rgba(255, 255, 255, 0.12);
+  --live-muted: #aeb5c0;
+
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 0;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(60, 50, 90, 0.12),
+      transparent 42%
+    ),
+    #090b12;
+}
+
+.ng-live-category-page .ng-live-category-masthead {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 26px 0 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--live-border);
+  color: var(--tech-muted);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.6px;
+}
+
+.ng-live-category-masthead span:first-child {
+  color: #fff;
+}
+
+.ng-live-category-content {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Wallpaper feature and article body */
+
+.ng-live-wallpaper-article {
+  width: 100%;
+  margin: 34px 0 62px;
+}
+
+.ng-live-home-wallpaper {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 450px;
+  padding: 48px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #171c27;
+}
+
+.ng-live-wallpaper-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ng-live-wallpaper-shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 7, 13, 0.88),
+      rgba(4, 7, 13, 0.48) 60%,
+      rgba(4, 7, 13, 0.12)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(4, 7, 13, 0.72),
+      transparent 72%
+    );
+}
+
+.ng-live-wallpaper-heading {
+  position: relative;
+  width: min(680px, 100%);
+  color: #fff;
+}
+
+.ng-live-wallpaper-kicker {
+  display: block;
+  margin-bottom: 17px;
+  color: var(--tech-accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ng-live-wallpaper-heading h2 {
+  margin: 0 0 15px;
+  color: #fff;
+  font-size: clamp(30px, 5vw, 54px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+}
+
+.ng-live-wallpaper-heading p {
+  max-width: 590px;
+  margin: 0 0 18px;
+  color: #e0e5ec;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ng-live-wallpaper-source {
+  display: block;
+  color: #d0d5dd;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+.ng-live-wallpaper-body {
+  width: 100%;
+  padding: 30px 34px;
+  border: 1px solid var(--live-border);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: var(--live-panel-dark);
+}
+
+.ng-live-wallpaper-body p {
+  max-width: 950px;
+  margin: 0 0 18px;
+  color: #d2d7df;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.ng-live-wallpaper-body p:last-of-type {
+  margin-bottom: 0;
+}
+
+.ng-live-no-content {
+  color: var(--live-muted) !important;
+}
+
+.ng-live-original-link {
+  display: inline-block;
+  margin-top: 23px;
+  color: var(--tech-accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  text-decoration: none;
+}
+
+.ng-live-original-link:hover {
+  color: #fff;
+}
+
+/* Editorial sequence */
+
+.ng-live-editorial-sequence {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  margin: 0 0 24px;
+}
+
+.ng-live-editorial-unit {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Main lead story card */
+
+.ng-live-category-page .ng-live-lead-card {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--live-border);
+  border-radius: 15px;
+  background: var(--live-panel);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.ng-live-category-page .ng-tech-lead-link {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  min-height: 320px;
+  gap: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--live-panel);
+  text-decoration: none;
+}
+
+.ng-live-category-page .ng-tech-lead-link:hover {
+  background: #20232e;
+}
+
+.ng-live-category-page .ng-tech-lead-image {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background-color: #202631;
+}
+
+.ng-live-category-page .ng-tech-lead-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+}
+
+.ng-live-category-page .ng-tech-lead-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 34px;
+}
+
+.ng-live-category-page .ng-tech-lead-copy h3 {
+  margin: 14px 0 13px;
+  color: #f5f6f8;
+  font-size: clamp(23px, 3vw, 35px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+.ng-live-category-page .ng-tech-lead-copy p {
+  margin: 0 0 22px;
+  color: var(--live-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ng-live-category-page .ng-tech-lead-copy .ng-tech-read-link {
+  margin-top: auto;
+}
+
+/* Editorial brief */
+
+.ng-live-category-page .ng-live-editorial-brief {
+  position: relative;
+  margin: 16px 0 20px;
+  padding: 29px 34px 27px 76px;
+  overflow: hidden;
+  border: 1px solid var(--live-border);
+  border-left: 3px solid var(--tech-accent);
+  border-radius: 13px;
+  background: linear-gradient(
+    135deg,
+    #1b1e29,
+    #151922
+  );
+}
+
+.ng-live-category-page .ng-tech-quote-mark {
+  top: 16px;
+  left: 23px;
+}
+
+.ng-live-brief-label {
+  display: block;
+  margin-bottom: 15px;
+  color: #b9c1cc;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  text-align: center;
+}
+
+.ng-live-category-page .ng-live-editorial-brief p {
+  margin: 0 0 14px;
+  color: #e4e7ed;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.ng-live-category-page .ng-live-editorial-brief cite {
+  display: block;
+  color: #b9c1cc;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.7;
+}
+
+/* Supporting story cards */
+
+.ng-live-category-page .ng-live-support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 0;
+}
+
+.ng-live-category-page .ng-live-support-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--live-border);
+  border-radius: 13px;
+  background: var(--live-panel);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.ng-live-category-page .ng-live-support-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: #20232e;
+}
+
+.ng-live-category-page .ng-tech-support-link {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ng-live-category-page .ng-tech-support-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #202631;
+}
+
+.ng-live-category-page .ng-tech-support-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ng-live-category-page .ng-tech-support-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 23px 24px;
+}
+
+.ng-live-category-page .ng-tech-support-copy h3 {
+  margin: 11px 0 13px;
+  color: #f1f3f6;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 850;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ng-live-category-page .ng-tech-support-copy p {
+  margin: 0 0 18px;
+  color: var(--live-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.ng-live-category-page .ng-tech-support-copy .ng-tech-read-link {
+  margin-top: auto;
+}
+
+/* Image fallback */
+
+.ng-live-category-page .ng-image-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #aeb8c5;
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      color-mix(in srgb, var(--tech-accent) 20%, transparent),
+      transparent 45%
+    ),
+    #171d28;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+}
+
+.ng-image-placeholder-mark {
+  color: var(--tech-accent);
+  font-size: 38px;
+  font-weight: 950;
+  letter-spacing: -3px;
+}
+
+/* Feed status */
+
+.ng-live-feed-status {
+  margin: 32px 0;
+  padding: 24px;
+  border: 1px solid var(--live-border);
+  border-radius: 12px;
+  color: #cbd2dc;
+  background: var(--live-panel);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.ng-live-feed-error {
+  border-color: rgba(237, 102, 114, 0.35);
+  color: #f0b7bd;
+}
+
+/* Footer */
+
+.ng-live-category-page .ng-live-category-footer {
+  width: min(1240px, calc(100% - 48px));
+  margin: 35px auto 0;
+  padding: 40px 20px 28px;
+  border-top: 1px solid var(--live-border);
+  text-align: center;
+}
+
+.ng-live-category-page .ng-tech-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 30px;
+  margin-top: 25px;
+}
+
+.ng-live-category-page .ng-tech-footer-links a {
+  display: inline-block;
+  padding: 7px 2px;
+  color: #c3ccd7;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ng-live-category-page .ng-tech-footer-links a:hover {
+  color: var(--tech-accent);
+}
+
+/* Tablet */
+
+@media (max-width: 760px) {
+  .ng-live-category-page .ng-live-category-masthead,
+  .ng-live-category-content {
+    width: calc(100% - 30px);
+  }
+
+  .ng-live-home-wallpaper {
+    min-height: 370px;
+    padding: 30px;
+  }
+
+  .ng-live-wallpaper-heading h2 {
+    font-size: 36px;
+  }
+
+  .ng-live-wallpaper-body {
+    padding: 25px;
+  }
+
+  .ng-live-category-page .ng-tech-lead-link {
+    grid-template-columns: 1fr;
+  }
+
+  .ng-live-category-page .ng-tech-lead-image,
+  .ng-live-category-page .ng-tech-lead-image img {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .ng-live-category-page .ng-tech-lead-copy {
+    padding: 25px;
+  }
+
+  .ng-live-category-page .ng-live-editorial-brief {
+    padding: 27px 23px 24px 62px;
+  }
+
+  .ng-live-category-page .ng-tech-quote-mark {
+    left: 15px;
+  }
+
+  .ng-live-category-page .ng-live-support-grid {
+    gap: 14px;
+  }
+
+  .ng-live-category-page .ng-tech-support-copy {
+    padding: 17px;
+  }
+}
+
+/* Android / narrow mobile */
+
+@media (max-width: 480px) {
+  .ng-live-category-page .ng-live-category-masthead,
+  .ng-live-category-content {
+    width: calc(100% - 22px);
+  }
+
+  .ng-live-category-page .ng-live-category-masthead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .ng-live-wallpaper-article {
+    margin: 23px 0 45px;
+  }
+
+  .ng-live-home-wallpaper {
+    min-height: 340px;
+    padding: 22px;
+  }
+
+  .ng-live-wallpaper-shade {
+    background:
+      linear-gradient(
+        0deg,
+        rgba(4, 7, 13, 0.96),
+        rgba(4, 7, 13, 0.55) 75%,
+        rgba(4, 7, 13, 0.2)
+      );
+  }
+
+  .ng-live-wallpaper-heading h2 {
+    font-size: 31px;
+    line-height: 1.12;
+  }
+
+  .ng-live-wallpaper-heading p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .ng-live-wallpaper-body {
+    padding: 22px 19px;
+  }
+
+  .ng-live-wallpaper-body p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .ng-live-editorial-sequence {
+    gap: 35px;
+  }
+
+  .ng-live-category-page .ng-live-lead-card {
+    border-radius: 12px;
+  }
+
+  .ng-live-category-page .ng-tech-lead-copy {
+    padding: 23px 20px 25px;
+  }
+
+  .ng-live-category-page .ng-tech-lead-copy h3 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+
+  .ng-live-category-page .ng-live-editorial-brief {
+    margin: 14px 0 17px;
+    padding: 24px 18px 22px 54px;
+    border-radius: 11px;
+  }
+
+  .ng-live-category-page .ng-tech-quote-mark {
+    left: 12px;
+    font-size: 46px;
+  }
+
+  .ng-live-brief-label {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+
+  .ng-live-category-page .ng-live-editorial-brief p {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .ng-live-category-page .ng-live-support-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .ng-live-category-page .ng-live-support-card {
+    border-radius: 12px;
+  }
+
+  .ng-live-category-page .ng-tech-support-image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .ng-live-category-page .ng-tech-support-copy {
+    padding: 19px 20px 21px;
+  }
+
+  .ng-live-category-page .ng-tech-support-copy h3 {
+    font-size: 19px;
+  }
+
+  .ng-live-category-page .ng-live-category-footer {
+    width: calc(100% - 22px);
+    padding: 34px 8px 25px;
+  }
+
+  .ng-live-category-page .ng-tech-footer-links {
+    gap: 12px 18px;
+  }
+
+  .ng-live-category-page .ng-tech-footer-links a {
+    font-size: 9px;
+  }
+}
+
+/* Wallpaper headline alignment */
+.ng-live-category-page .ng-live-home-wallpaper {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ng-live-category-page .ng-live-wallpaper-heading {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ng-live-category-page .ng-live-wallpaper-heading h2,
+.ng-live-category-page .ng-live-wallpaper-heading p {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.ng-live-category-page .ng-live-wallpaper-heading p {
+  max-width: 650px;
+}
+
+.ng-live-category-page .ng-live-wallpaper-source {
+  text-align: center;
+}
+
+/* Keep centred alignment on Android */
+@media (max-width: 480px) {
+  .ng-live-category-page .ng-live-home-wallpaper {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .ng-live-category-page .ng-live-wallpaper-heading {
+    align-items: center;
+    text-align: center;
+  }
+
+  .ng-live-category-page .ng-live-wallpaper-heading h2 {
+    text-align: center;
+  }
+}
+
+/* Wallpaper article reading controls */
+
+.ng-live-read-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  padding: 11px 20px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ng-live-read-more:hover {
+  background: #ed6672;
+  border-color: #ed6672;
+  color: #fff;
+}
+
+.ng-live-inline-image {
+  width: 100%;
+  margin: 22px 0;
+}
+
+.ng-live-inline-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.ng-live-inline-image figcaption {
+  margin-top: 8px;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ng-live-wallpaper-credit {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   NEWSGRID — PERMANENT ENTERTAINMENT FEATURE
+========================================= */
+
+.ng-permanent-entertainment-article .ng-live-wallpaper-heading {
+  text-align: center;
+}
+
+.ng-permanent-presentation-ticker {
+  width: min(420px, 100%);
+  height: 30px;
+  margin: 0 auto 22px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #ed2634;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.ng-permanent-ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: ngPermanentTickerMove 22s linear infinite;
+}
+
+.ng-permanent-ticker-track > span {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+.ng-permanent-ticker-date {
+  display: inline-block;
+  padding-left: 15px;
+  border-left: 1px solid rgba(255,255,255,.55);
+  font-size: 10px;
+}
+
+@keyframes ngPermanentTickerMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ng-permanent-article-body {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ng-permanent-article-section {
+  padding-top: 28px;
+  margin-top: 38px;
+  border-top: 1px solid rgba(255,255,255,.13);
+}
+
+.ng-permanent-section-kicker {
+  display: block;
+  margin-bottom: 14px;
+  color: #ed6672;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.ng-permanent-article-section h2 {
+  margin: 0 0 25px;
+  color: #fff;
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.ng-permanent-article-quote {
+  margin: 35px 0;
+  padding: 28px;
+  border-left: 4px solid #ed6672;
+  background: #191919;
+}
+
+.ng-permanent-article-quote p {
+  color: #eee;
+  font-weight: 600;
+}
+
+.ng-permanent-article-quote cite {
+  display: block;
+  margin-top: 15px;
+  color: #999;
+  font-size: 12px;
+}
+
+.ng-permanent-entertainment-article .ng-live-inline-image {
+  margin: 32px 0;
+}
+
+.ng-permanent-entertainment-article .ng-live-inline-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.ng-permanent-entertainment-article .ng-live-inline-image figcaption {
+  display: none;
+}
+
+.ng-permanent-entertainment-article .ng-live-read-more {
+  margin-top: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-permanent-ticker-track {
+    animation: none;
+  }
+}

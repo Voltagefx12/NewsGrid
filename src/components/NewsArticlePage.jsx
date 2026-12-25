@@ -1,6 +1,11 @@
 
 import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import {
+  Link,
+  useParams,
+  useNavigate,
+  useLocation,
+} from 'react-router-dom';
 import '../css/news-article.css';
 
 const categorySettings = {
@@ -196,6 +201,9 @@ function ArticleFigure({ image, title, category }) {
 
 function NewsArticlePage() {
   const { category, slug } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const settings = categorySettings[category];
 
   const [article, setArticle] = useState(null);
@@ -208,20 +216,20 @@ function NewsArticlePage() {
 
   const [wallpaperFailed, setWallpaperFailed] = useState(false);
 
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'instant',
-    });
-  }, [category, slug]);
+  const handleReturn = () => {
+    if (window.history.length > 1 && location.key !== 'default') {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
 
   useEffect(() => {
     if (settings) {
       setWallpaper(randomWallpaper(settings.wallpapers));
       setWallpaperFailed(false);
     }
-  }, [category, slug, settings]);
+  }, [category, slug]);
 
   useEffect(() => {
     let active = true;
@@ -294,7 +302,14 @@ function NewsArticlePage() {
         <div className="ng-live-article-message">
           <h1>Category unavailable</h1>
           <p>This NEWSGRID category could not be found.</p>
-          <Link to="/">← BACK TO NEWSGRID</Link>
+
+          <button
+            type="button"
+            onClick={handleReturn}
+            className="ng-article-return"
+          >
+            ← BACK TO NEWSGRID
+          </button>
         </div>
       </main>
     );
@@ -325,7 +340,14 @@ function NewsArticlePage() {
           <span>{settings.desk}</span>
           <h1>Story unavailable</h1>
           <p>{error || 'This article could not be found.'}</p>
-          <Link to="/">← BACK TO NEWSGRID</Link>
+
+          <button
+            type="button"
+            onClick={handleReturn}
+            className="ng-article-return"
+          >
+            ← BACK TO NEWSGRID
+          </button>
         </div>
       </main>
     );
@@ -451,13 +473,15 @@ function NewsArticlePage() {
               Reporting source: {article.source || 'News source'}.
               {publishedDate && ` Published ${publishedDate}.`}
             </p>
-
-        
           </div>
 
-          <Link to="/" className="ng-article-return">
+          <button
+            type="button"
+            onClick={handleReturn}
+            className="ng-article-return"
+          >
             ← BACK TO NEWSGRID
-          </Link>
+          </button>
         </article>
 
         <aside className="ng-article-sidebar">

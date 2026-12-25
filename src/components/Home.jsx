@@ -415,7 +415,46 @@ function CategoryShowcase({ section, articles, loading, error }) {
     </section>
   );
 }
+function getKoreanDateTime() {
+  return new Intl.DateTimeFormat('ko-KR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+    timeZone: 'Asia/Seoul',
+  }).format(new Date());
+}
 
+function PresentationLabel() {
+  const [dateTime, setDateTime] = useState(getKoreanDateTime);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setDateTime(getKoreanDateTime());
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="ng-presentation-label">
+      <div className="ng-presentation-track">
+        <span>
+          ACADEMIC PRESENTATION · FICTIONAL SCENARIO
+          <span className="ng-presentation-time">{dateTime} KST</span>
+        </span>
+
+        <span aria-hidden="true">
+          ACADEMIC PRESENTATION · FICTIONAL SCENARIO
+          <span className="ng-presentation-time">{dateTime} KST</span>
+        </span>
+      </div>
+    </div>
+  );
+}
 function Home() {
   const entertainmentFeed = useNewsFeed('/api/news/entertainment');
   const internationalFeed = useNewsFeed(showcaseSettings.international.endpoint);
@@ -455,9 +494,7 @@ function Home() {
           <div className="ng-feature-layout">
             <div className="ng-main-column">
               <article className="ng-main-feature">
-                <div className="ng-presentation-label">
-                  ACADEMIC PRESENTATION · FICTIONAL SCENARIO
-                </div>
+<PresentationLabel />
 
                 <Link
                   to="/story/park-hyung-sik-agency-dispute"

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import '../css/news-navbar.css';
 
 const categories = [
@@ -96,7 +97,37 @@ function TopIcon() {
   );
 }
 
+function HomeIcon() {
+  return (
+    <>
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" />
+    </>
+  );
+}
+
 export default function NavBar() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const currentCategory = location.pathname.match(
+    /^\/category\/([^/]+)\/?$/
+  )?.[1];
+
+  const navCategories = currentCategory
+    ? [
+        {
+          name: 'Home',
+          path: '/',
+          color: 'home',
+          icon: <HomeIcon />,
+        },
+        ...categories.filter(
+          (category) =>
+            category.path.split('/')[2] !== currentCategory
+        ),
+      ]
+    : categories;
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [search, setSearch] = useState('');
@@ -144,7 +175,9 @@ export default function NavBar() {
       });
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
 
     return () => window.removeEventListener('scroll', handleScroll);
   }, [menuOpen]);
@@ -205,6 +238,18 @@ export default function NavBar() {
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+
+    if (location.pathname === '/search') {
+      setSearch(params.get('q') || '');
+    }
+  }, [location.pathname, location.search]);
+
   const toggleMenu = () => {
     if (menuOpen) {
       setMenuOpen(false);
@@ -226,7 +271,9 @@ export default function NavBar() {
     const query = search.trim();
 
     if (query) {
-      window.location.href = `/?search=${encodeURIComponent(query)}`;
+      setMenuOpen(false);
+
+      navigate(`/search?q=${encodeURIComponent(query)}`);
     }
   };
 
@@ -279,6 +326,7 @@ export default function NavBar() {
                 placeholder="Search NEWSGRID"
                 aria-label="Search NEWSGRID"
               />
+
               <button type="submit" aria-label="Submit search">
                 <SearchIcon />
               </button>
@@ -295,7 +343,7 @@ export default function NavBar() {
           </div>
 
           <nav className="ng-category-list" aria-label="News categories">
-            {categories.map((category) => (
+            {navCategories.map((category) => (
               <a
                 key={category.name}
                 href={category.path}
@@ -307,6 +355,7 @@ export default function NavBar() {
                     {category.icon}
                   </svg>
                 </span>
+
                 <span>{category.name}</span>
               </a>
             ))}
@@ -322,6 +371,7 @@ export default function NavBar() {
               placeholder="Search stories, topics..."
               aria-label="Search NEWSGRID"
             />
+
             <button type="submit" aria-label="Submit search">
               <SearchIcon />
             </button>
@@ -329,6 +379,7 @@ export default function NavBar() {
 
           <div className="ng-trending">
             <span className="ng-trending-label">TRENDING</span>
+
             <div className="ng-trending-window">
               <div className="ng-trending-track">
                 {[...topics, ...topics].map((topic, index) => (

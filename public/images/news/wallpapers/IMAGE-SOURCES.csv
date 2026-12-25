@@ -1,0 +1,10 @@
+filename,status,source_url,sha256
+technology-1.jpg,retained existing image,,
+technology-2.jpg,missing,,
+technology-3.jpg,missing,,
+health-1.jpg,retained existing image,,
+health-2.jpg,retained existing image,,
+health-3.jpg,retained existing image,,
+entertainment-1.jpg,retained existing image,,
+entertainment-2.jpg,retained existing image,,
+entertainment-3.jpg,retained existing image,,

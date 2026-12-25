@@ -1,7 +1,48 @@
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import '../css/news-article.css';
+
+function getKoreanDateTime() {
+  return new Intl.DateTimeFormat('ko-KR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+    timeZone: 'Asia/Seoul',
+  }).format(new Date());
+}
+
+function PresentationTicker() {
+  const [dateTime, setDateTime] = useState(getKoreanDateTime);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setDateTime(getKoreanDateTime());
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="ng-article-disclosure">
+      <div className="ng-article-disclosure-track">
+        <span>
+          ACADEMIC PRESENTATION · FICTIONAL SCENARIO
+          <span className="ng-disclosure-time">{dateTime} KST</span>
+        </span>
+
+        <span aria-hidden="true">
+          ACADEMIC PRESENTATION · FICTIONAL SCENARIO
+          <span className="ng-disclosure-time">{dateTime} KST</span>
+        </span>
+      </div>
+    </div>
+  );
+}
 
 function BreakingNewsArticle() {
   const location = useLocation();
@@ -35,7 +76,6 @@ function BreakingNewsArticle() {
   return (
     <main className="ng-article-page">
 
-      {/* ARTICLE MASTHEAD */}
       <div className="ng-article-topbar">
         <Link to="/" className="ng-article-brand">
           NEWSGRID<span>.</span>
@@ -44,19 +84,16 @@ function BreakingNewsArticle() {
         <span>ENTERTAINMENT / BREAKING NEWS</span>
       </div>
 
-      {/* HERO */}
       <header className="ng-article-hero">
         <img
           src="/images/news/newsgrid-seoul-hero.png"
-          alt="Seoul cityscape used as the background for this fictional presentation"
+          alt="Seoul cityscape"
         />
 
         <div className="ng-hero-shade" />
 
         <div className="ng-hero-content">
-          <div className="ng-article-disclosure">
-            ACADEMIC PRESENTATION · FICTIONAL SCENARIO
-          </div>
+          <PresentationTicker />
 
           <span className="ng-hero-category">
             BREAKING NEWS / ENTERTAINMENT
@@ -75,12 +112,10 @@ function BreakingNewsArticle() {
         </div>
       </header>
 
-      {/* ARTICLE BODY */}
       <div className="ng-reading-layout">
 
         <article className="ng-article-body">
 
-          {/* OPENING */}
           <div
             className="ng-article-intro"
             id="the-dispute"
@@ -114,7 +149,6 @@ function BreakingNewsArticle() {
             arrangements and entertainment schedules.
           </p>
 
-          {/* LEGAL REPRESENTATION */}
           <section
             className="ng-article-section"
             id="representation"
@@ -160,14 +194,9 @@ function BreakingNewsArticle() {
                 alt="Park Hyung-sik photograph"
                 loading="lazy"
               />
-
-              <figcaption>
-                Photograph used in this fictional presentation scenario.
-              </figcaption>
             </figure>
           </section>
 
-          {/* COURT PROCEEDINGS */}
           <section
             className="ng-article-section"
             id="court"
@@ -200,11 +229,6 @@ function BreakingNewsArticle() {
                 alt="Court building"
                 loading="lazy"
               />
-
-              <figcaption>
-                Court building photograph illustrating the legal
-                proceedings described in this fictional scenario.
-              </figcaption>
             </figure>
 
             <p>
@@ -215,7 +239,6 @@ function BreakingNewsArticle() {
             </p>
           </section>
 
-          {/* FORMER AGENCY */}
           <section
             className="ng-article-section"
             id="agency"
@@ -239,7 +262,6 @@ function BreakingNewsArticle() {
             </p>
           </section>
 
-          {/* RÊVE */}
           <section
             className="ng-article-section"
             id="transition"
@@ -268,14 +290,9 @@ function BreakingNewsArticle() {
                 alt="South Korean flag and judicial gavel"
                 loading="lazy"
               />
-
-              <figcaption>
-                Legal imagery used for the presentation.
-              </figcaption>
             </figure>
           </section>
 
-          {/* WHAT HAPPENS NEXT */}
           <section
             className="ng-article-section ng-next-section"
             id="next"
@@ -318,22 +335,6 @@ function BreakingNewsArticle() {
             </p>
           </section>
 
-          {/* FICTIONAL PRESENTATION DISCLOSURE */}
-          <div className="ng-final-disclosure">
-            <span>EDITORIAL NOTICE</span>
-
-            <h3>
-              ACADEMIC PRESENTATION · FICTIONAL SCENARIO
-            </h3>
-
-            <p>
-              This article is a fictional scenario created for educational
-              purposes. It does not report verified events, allegations,
-              legal proceedings or statements involving Park Hyung-sik,
-              P&Studio, RÊVE or the named individuals.
-            </p>
-          </div>
-
           <Link
             to="/"
             className="ng-article-return"
@@ -343,7 +344,6 @@ function BreakingNewsArticle() {
 
         </article>
 
-        {/* DESKTOP SIDEBAR */}
         <aside className="ng-article-sidebar">
 
           <div className="ng-sidebar-block">
@@ -377,7 +377,6 @@ function BreakingNewsArticle() {
 
       </div>
 
-      {/* FOOTER */}
       <footer className="ng-article-footer">
         <Link to="/">
           NEWSGRID<span>.</span>
