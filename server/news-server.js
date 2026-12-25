@@ -740,6 +740,48 @@ const server = http.createServer(
       `http://localhost:${PORT}`
     );
 
+    // Serve the built React application from this same Render web service.
+    // API routes remain handled below; other paths fall back to index.html for React Router.
+    if (request.method === 'GET' && !url.pathname.startsWith('/api/')) {
+      const buildDirectory = path.join(process.cwd(), 'build');
+      const mimeTypes = {
+        '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+        '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+        '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
+        '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+        '.webp': 'image/webp', '.gif': 'image/gif', '.ico': 'image/x-icon',
+        '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf',
+      };
+      let requestedPath;
+      try {
+        requestedPath = decodeURIComponent(url.pathname);
+      } catch {
+        return sendJson(response, 400, { error: 'Invalid URL path.' });
+      }
+      const relativePath = requestedPath.startsWith('/') ? requestedPath.slice(1) : requestedPath;
+      const candidate = path.resolve(buildDirectory, relativePath);
+      let filePath = candidate.startsWith(buildDirectory + path.sep) ? candidate : path.join(buildDirectory, 'index.html');
+      try {
+        const file = await fs.readFile(filePath);
+        response.writeHead(200, {
+          'Content-Type': mimeTypes[path.extname(filePath).toLowerCase()] || 'application/octet-stream',
+          'Cache-Control': filePath.endsWith('index.html') ? 'no-cache' : 'public, max-age=31536000, immutable',
+        });
+        return response.end(file);
+      } catch (error) {
+        if (error.code === 'ENOENT' && !filePath.endsWith('index.html')) {
+          try {
+            filePath = path.join(buildDirectory, 'index.html');
+            const indexFile = await fs.readFile(filePath);
+            response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+            return response.end(indexFile);
+          } catch {
+            return sendJson(response, 503, { error: 'Frontend build is not available.' });
+          }
+        }
+        return sendJson(response, 503, { error: 'Frontend build is not available.' });
+      }
+    }
     if (request.method !== 'GET') {
       return sendJson(response, 405, {
         error: 'Method not allowed.',
