@@ -31,12 +31,12 @@ function PresentationTicker() {
     <div className="ng-article-disclosure">
       <div className="ng-article-disclosure-track">
         <span>
-          ACADEMIC PRESENTATION · FICTIONAL SCENARIO
+          LATEST · STORIES
           <span className="ng-disclosure-time">{dateTime} KST</span>
         </span>
 
         <span aria-hidden="true">
-          ACADEMIC PRESENTATION · FICTIONAL SCENARIO
+          LATEST · STORIES
           <span className="ng-disclosure-time">{dateTime} KST</span>
         </span>
       </div>
